@@ -9,23 +9,19 @@
 
 <p align="center">There is a tiny AI zipped inside this number.<br>Open it, give her a word, and she writes you a poem.</p>
 
-<p align="center">
-  <a href="https://elijahcroft.com/prime/wake/"><img src="pictures/button-wake.png" height="48" alt="Wake her in your browser"></a>
-  <a href="https://elijahcroft.com/prime/wake/#keep"><img src="pictures/button-keep.png" height="48" alt="Keep her in one file"></a>
-  <a href="https://elijahcroft.com/prime/number/"><img src="pictures/button-digits.png" height="48" alt="See all 240,983 digits"></a>
-</p>
+<h3 align="center"><a href="https://elijahcroft.com/prime/wake/">Wake her in your browser</a></h3>
+
+<p align="center"><a href="https://elijahcroft.com/prime/wake/#keep">Keep her in one file</a> · <a href="https://elijahcroft.com/prime/number/">See every digit</a></p>
 
 ## How can a number hold a poet?
 
-Every file on your computer is really one very long number. So I turned a tiny AI into a number, and made it prime.
+A computer stores every file, a photo or a song, as one very long number. So I took a tiny AI and searched until its number was prime.
 
-<table>
-<tr>
-<td width="33%" align="center" valign="top"><img src="pictures/1-number.webp" alt="Rows of white digits on red tiles"><br><b>1. It’s a prime number</b><br>240,983 digits long.</td>
-<td width="33%" align="center" valign="top"><img src="pictures/2-file.webp" alt="The same digits, with a zipper half open"><br><b>2. It’s also a zipped file</b><br>Written as bytes, that’s how it begins.</td>
-<td width="33%" align="center" valign="top"><img src="pictures/3-poet.webp" alt="Behind the zipper, a moon over a meadow, and the word 月兒, moon"><br><b>3. Inside is a tiny AI</b><br>It writes poems in Chinese.</td>
-</tr>
-</table>
+<p><img src="pictures/steps.webp" width="100%" alt="Three pictures. Rows of digits on red tiles. The same digits with a zipper half open. Behind them, a moon over a meadow and the word 月兒, moon."></p>
+
+1. **It’s a prime number,** 240,983 digits long.
+2. **It’s also a zipped file.** Written as bytes, that’s how it begins.
+3. **Inside is a tiny AI** that writes poems in Chinese.
 
 Mostly she rambles. The good lines in [`poems.md`](poems.md) were picked by hand from about 1,400 short runs.
 
@@ -139,16 +135,14 @@ This is a smaller, retrained version of that model, not a copy. I didn’t ask O
 
 ## What’s in this folder
 
-| File | What it is |
-|---|---|
-| [`prime.txt`](prime.txt) | The number, all 240,983 digits. She is in here |
-| [`wake.py`](wake.py) | Opens the number and lets you talk to her |
-| [`her.html`](her.html) | The number and a page that opens it, in one file |
-| [`poems.md`](poems.md) | Some of her best lines, and how to see them again |
-| [`read_daughter.py`](read_daughter.py) | The plain decoder, with settings for length and wildness. Chinese only |
-| [`proof/`](proof/) | The proof, and how to check it |
-| [`daughter.gif`](daughter.gif) | A meadow where every blade of grass is one of her digits |
-| [`english/`](english/) | The small dictionary and grammar behind the rough English |
+- [`prime.txt`](prime.txt): the number, all 240,983 digits. She is in here.
+- [`wake.py`](wake.py): opens the number and lets you talk to her.
+- [`her.html`](her.html): the number and a page that opens it, in one file.
+- [`poems.md`](poems.md): some of her best lines, and how to see them again.
+- [`read_daughter.py`](read_daughter.py): the plain decoder, with settings for length and wildness. Chinese only.
+- [`proof/`](proof/): the proof, and how to check it.
+- [`daughter.gif`](daughter.gif): a meadow where every blade of grass is one of her digits.
+- [`english/`](english/): the small dictionary and grammar behind the rough English.
 
 ## Who came before
 
