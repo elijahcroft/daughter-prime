@@ -17,7 +17,7 @@ Mostly it rambles. The good lines in [`poems.md`](poems.md) were picked by hand 
 
 ## Wake her up
 
-**The easy way.** [Download her.html](https://github.com/elijahcroft/daughter-prime/releases/latest/download/her.html), then double-click it. That one file holds the whole number and opens itself in your browser, with no internet needed. You can also [do it on the site](https://elijahcroft.com/prime/wake/).
+**The easy way.** [Download her.html](https://elijahcroft.com/prime/wake/#keep), then double-click it. That one file holds the whole number and opens itself in your browser, with no internet needed. It's in this repository too. You can also [do it on the site](https://elijahcroft.com/prime/wake/).
 
 **One line.** Download this repository and run this in its folder. It needs Python 3.8 or newer and nothing else.
 
