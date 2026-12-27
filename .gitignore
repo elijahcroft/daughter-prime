@@ -6,3 +6,5 @@ proof/out/
 *.state
 __pycache__/
 test_log.txt
+prime.gz
+program.py

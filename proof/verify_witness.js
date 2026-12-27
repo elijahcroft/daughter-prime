@@ -1,4 +1,4 @@
-// Second, independent check of the proof, written from scratch in JavaScript.
+// Second check of the proof, written separately in JavaScript. It starts from the value in witness.hex.
 // It uses the JavaScript engine's own big-number arithmetic (BigInt), not GMP, and shares no code
 // with finish_daughter.py.
 //

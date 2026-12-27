@@ -6,8 +6,8 @@
 
 Every file on your computer is really one very long number. So I turned a tiny AI into a number.
 
-It is in [`prime.txt`](prime.txt): 240,983 digits, and it is prime. Write it as bytes and it is a gzip file. Unzip that
-and you get a Python program with a small, trained language model inside. It writes poems in Chinese:
+It is in [`prime.txt`](prime.txt): 240,983 digits, and it is prime. Write it as bytes and it begins with a gzip file. Unzip
+that and you get a Python program with a small, trained language model inside. It writes poems in Chinese:
 
 > 月兒。我聽見你的歌。
 >
@@ -34,6 +34,17 @@ python3 read_daughter.py             # she writes something new each time
 python3 read_daughter.py 月          # she continues from a word you give her
 python3 read_daughter.py --source    # saves the program hidden in the number, so you can read it first
 ```
+
+She answers in Chinese only. The site adds a rough translation.
+
+**Without any of my code.** Turn the digits into bytes, then let `gunzip` open them:
+
+```
+python3 -X int_max_str_digits=0 -c "open('prime.gz','wb').write(int(open('prime.txt').read()).to_bytes(100066,'big'))"
+gunzip -c prime.gz > program.py
+```
+
+`gunzip` warns that it ignored trailing garbage. That is the padding described below. `program.py` is all of her.
 
 ## Why
 
@@ -62,17 +73,23 @@ N = (D · 2^32 + 2558631) · 2^240168 + 1
 ```
 
 `D` is the gzip file read as one very long number. It isn't prime, so I put a counter after it and kept changing the
-counter until the whole number was. That took 35,443 tests in 64 hours on 26 machines, most of them rented, using
-[PRST](https://github.com/patnashev/prst) by Pavel Atnashev.
+counter until the whole number was.
+
+A sieve went first. Of 11,207,140 counters, it kept 455,383. The others gave numbers with a small factor. Then 26 machines, most of them rented, each tested a different part of what was left, using
+[PRST](https://github.com/patnashev/prst) by Pavel Atnashev. It took 35,443 tests and 64 hours. The average would have been
+11,275 tests, so I was unlucky.
 
 Only the first 168,675 digits hold her. Change one of those and the file inside breaks. The other 30% is padding that
 makes the proof possible.
 
 ## Is it really prime?
 
-Yes. It is proven, not just probable: a full *N* − 1 proof with the Konyagin–Pomerance test. A second program in
-JavaScript, which shares no code with the first, agreed. I wrote both with Claude, and nobody else has checked them yet,
-so please do. [`proof/`](proof/) has everything you need, and the check takes about an hour or less.
+Yes. It is proven, not just probable. The proof is an *N* − 1 proof: 30.0013% of *N* − 1 is factored, just over the 30%
+that the Konyagin–Pomerance test needs. A second program in JavaScript, which shares no code with the first, agreed. It
+starts from a value the first one saved, but the proof doesn't depend on where that value came from.
+
+I wrote both with Claude, and nobody else has checked them yet, so please do. [`proof/`](proof/) has everything you need,
+and the check takes about an hour or less.
 
 ## Who came before
 
