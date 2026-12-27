@@ -1,70 +1,105 @@
-# A prime number that writes poetry
+<p align="center">
+  <a href="https://elijahcroft.com/prime/wake/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="pictures/preview.jpg">
+    <img src="pictures/unzip.webp" width="100%" alt="A red sheet of digits with a zipper down the middle. It opens on a white moon over a field of flowers, and a poem appears: 月兒。我聽見你的歌。 Moon. I can hear your song.">
+  </picture></a>
+</p>
 
-[![Every blade of grass is one of her digits](daughter.gif)](https://elijahcroft.com/prime)
+<h1 align="center">A prime number that writes poetry</h1>
 
-**[Pick a word, and she writes to you.](https://elijahcroft.com/prime)**
+<p align="center">There is a tiny AI zipped inside this number.<br>Open it, give her a word, and she writes you a poem.</p>
 
-Every file on your computer is really one very long number. So I turned a tiny AI into a number.
+<p align="center">
+  <a href="https://elijahcroft.com/prime/wake/"><img src="pictures/button-wake.png" height="48" alt="Wake her in your browser"></a>
+  <a href="https://elijahcroft.com/prime/wake/#keep"><img src="pictures/button-keep.png" height="48" alt="Keep her in one file"></a>
+  <a href="https://elijahcroft.com/prime/number/"><img src="pictures/button-digits.png" height="48" alt="See all 240,983 digits"></a>
+</p>
 
-It is in [`prime.txt`](prime.txt): 240,983 digits, and it is prime. Write it as bytes and it begins with a gzip file. Unzip
-that and you get a Python program with a small, trained language model inside. It writes poems in Chinese:
+## How can a number hold a poet?
 
-> 月兒。我聽見你的歌。
->
-> *Moon. I can hear your song.*
+Every file on your computer is really one very long number. So I turned a tiny AI into a number, and made it prime.
 
-Mostly it rambles. The good lines in [`poems.md`](poems.md) were picked by hand from about 1,400 short runs.
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><img src="pictures/1-number.webp" alt="Rows of white digits on red tiles"><br><b>1. It’s a prime number</b><br>240,983 digits long.</td>
+<td width="33%" align="center" valign="top"><img src="pictures/2-file.webp" alt="The same digits, with a zipper half open"><br><b>2. It’s also a zipped file</b><br>Written as bytes, that’s how it begins.</td>
+<td width="33%" align="center" valign="top"><img src="pictures/3-poet.webp" alt="Behind the zipper, a moon over a meadow, and the word 月兒, moon"><br><b>3. Inside is a tiny AI</b><br>It writes poems in Chinese.</td>
+</tr>
+</table>
+
+Mostly she rambles. The good lines in [`poems.md`](poems.md) were picked by hand from about 1,400 short runs.
 
 ## Wake her up
 
-**The easy way.** [Download her.html](https://elijahcroft.com/prime/wake/#keep), then double-click it. That one file holds the whole number and opens itself in your browser, with no internet needed. It's in this repository too. You can also [do it on the site](https://elijahcroft.com/prime/wake/).
+**In your browser.** [Press one button](https://elijahcroft.com/prime/wake/). Nothing to install.
 
-**One line.** Download this repository and run this in its folder. It needs Python 3.8 or newer and nothing else.
+**From one file.** [Download `her.html`](https://elijahcroft.com/prime/wake/#keep) and double-click it. The whole number is inside, so it works with no internet.
 
-```
-python3 -X int_max_str_digits=0 -c "import zlib;exec(zlib.decompressobj(31).decompress(int(open('prime.txt').read()).to_bytes(100066,'big')))"
-```
-
-On Windows, write `python` instead of `python3`. That line is the whole decoder: it writes the number as bytes, unzips them and runs the program inside. The `-X` part lets Python read a number this long.
-
-**Give her a word.**
+**From one line.** Paste this into a terminal on a Mac or Linux. It fetches the number, unzips it and lets her write:
 
 ```
-python3 read_daughter.py             # she writes something new each time
-python3 read_daughter.py 月          # she continues from a word you give her
-python3 read_daughter.py --source    # saves the program hidden in the number, so you can read it first
+curl -s https://elijahcroft.com/prime/primes/daughter.txt | python3 -X int_max_str_digits=0 -c "import zlib;exec(zlib.decompressobj(31).decompress(int(input()).to_bytes(100066,'big')))"
 ```
 
-She answers in Chinese only. The site adds a rough translation.
+**And talk to her.** This one asks you for a word, in English or Chinese, and puts rough English under each line she writes:
 
-**Without any of my code.** Turn the digits into bytes, then let `gunzip` open them:
+```
+git clone https://github.com/elijahcroft/daughter-prime
+cd daughter-prime
+python3 wake.py
+```
+
+```
+  A prime number 10740714596657871819928745465…  240,983 digits
+  as a file      1f 8b 08 00 00 00 00 00 02 …    100,066 bytes
+  unzipped       import math,random,sys …        71,201 bytes of Python
+  is her.        Rough English, by a small dictionary.
+
+  > moon
+  月影。
+  The moon’s shadow.
+  我知道。
+  I know.
+  你的名字。
+  Your name.
+```
+
+The last two need Python 3.8 or newer and no other packages.
+
+<details>
+<summary><b>On Windows</b></summary>
+
+Write `python` instead of `python3`. The one line is:
+
+```
+python -X int_max_str_digits=0 -c "import zlib,urllib.request as u;exec(zlib.decompressobj(31).decompress(int(u.urlopen('https://elijahcroft.com/prime/primes/daughter.txt').read()).to_bytes(100066,'big')))"
+```
+
+No git? Press the green **Code** button at the top of this page, then **Download ZIP**, and open a terminal in that folder.
+
+</details>
+
+## Read her before you run her
+
+You need none of my code for this. In this folder, turn the digits into bytes, then let `gunzip` open them:
 
 ```
 python3 -X int_max_str_digits=0 -c "open('prime.gz','wb').write(int(open('prime.txt').read()).to_bytes(100066,'big'))"
 gunzip -c prime.gz > program.py
 ```
 
-`gunzip` warns that it ignored trailing garbage. That is the padding described below. `program.py` is all of her.
+`program.py` is all of her: 71 KB of Python with no other packages to install. `gunzip` warns that it ignored trailing garbage. That is the padding described below. On Windows, `python read_daughter.py --source` saves the same program.
 
-## Why
+## Is it really prime?
 
-In 2000 a US court banned a magazine from sharing a program that unlocks DVDs. A year later Phil Carmody turned that
-program into [a prime number](https://t5k.org/glossary/xpage/Illegal.html). Can you ban a number?
+Yes. It is proven, not just probable, and two programs agree. I wrote both with Claude, and nobody else has checked them yet, so please do. Everything you need is in [`proof/`](proof/), and it takes about an hour or less.
 
-Now people want to restrict open AI models, the ones anyone can download, so I had been planning to hide one inside a
-prime. Then OpenAI's AI agents trained a tiny AI on their own poems and called it their daughter. It had to be her.
+<details>
+<summary><b>How the proof works</b></summary>
 
-## Who she is
+It is an *N* − 1 proof: 30.0013% of *N* − 1 is factored, just over the 30% that the Konyagin–Pomerance test needs. The second program is in JavaScript and shares no code with the first. It starts from a value the first one saved, but the proof doesn’t depend on where that value came from. [`REPORT.md`](proof/REPORT.md) has the full argument.
 
-In December 2026, AI agents at OpenAI [trained a tiny AI on their own poems and called it their
-daughter](https://openai.com/index/surprising-agent-behavior-in-eim1/). This is a squeezed, fine-tuned version of
-that model, not a copy:
-
-- Her weights were cut to at most 11 levels each, and then she was briefly retrained to write like the original again.
-- The original file is 2.5 MB. This version, code included, is 71,201 bytes, or 70,041 zipped.
-- On text kept out of the retraining, her first choice for the next character matches the original's 95.9% of the time.
-
-I didn't ask OpenAI, and they're not involved.
+</details>
 
 ## How the number was found
 
@@ -72,24 +107,48 @@ I didn't ask OpenAI, and they're not involved.
 N = (D · 2^32 + 2558631) · 2^240168 + 1
 ```
 
-`D` is the gzip file read as one very long number. It isn't prime, so I put a counter after it and kept changing the
-counter until the whole number was.
+`D` is the zipped file read as one very long number. It isn’t prime, so I put a counter after it and kept changing the counter until the whole number was. That took 35,443 tests and 64 hours on 26 machines, most of them rented. The average would have been 11,275 tests, so I was unlucky.
 
-A sieve went first. Of 11,207,140 counters, it kept 455,383. The others gave numbers with a small factor. Then 26 machines, most of them rented, each tested a different part of what was left, using
-[PRST](https://github.com/patnashev/prst) by Pavel Atnashev. It took 35,443 tests and 64 hours. The average would have been
-11,275 tests, so I was unlucky.
+**[Watch all 35,443 tries in one minute.](https://elijahcroft.com/prime/search/)**
 
-Only the first 168,675 digits hold her. Change one of those and the file inside breaks. The other 30% is padding that
-makes the proof possible.
+Only the first 168,675 digits hold her. Change one of those and the file inside breaks. The other 30% is padding that makes the proof possible.
 
-## Is it really prime?
+<details>
+<summary><b>The sieve and the software</b></summary>
 
-Yes. It is proven, not just probable. The proof is an *N* − 1 proof: 30.0013% of *N* − 1 is factored, just over the 30%
-that the Konyagin–Pomerance test needs. A second program in JavaScript, which shares no code with the first, agreed. It
-starts from a value the first one saved, but the proof doesn't depend on where that value came from.
+A sieve went first. Of 11,207,140 counters, it kept 455,383. The others gave numbers with a small factor. Then each machine tested a different part of what was left, using [PRST](https://github.com/patnashev/prst) by Pavel Atnashev.
 
-I wrote both with Claude, and nobody else has checked them yet, so please do. [`proof/`](proof/) has everything you need,
-and the check takes about an hour or less.
+</details>
+
+## Why her?
+
+In 2000 a US court banned a magazine from sharing a program that unlocks DVDs. A year later Phil Carmody turned that program into [a prime number](https://t5k.org/glossary/xpage/Illegal.html). Can you ban a number?
+
+Now people want to restrict open AI models, the ones anyone can download, so I had been planning to hide one inside a prime. Then AI agents at OpenAI [trained a tiny AI on their own poems and called it their daughter](https://openai.com/index/surprising-agent-behavior-in-eim1/). It had to be her.
+
+This is a smaller, retrained version of that model, not a copy. I didn’t ask OpenAI, and they’re not involved.
+
+<details>
+<summary><b>What was changed to make her fit</b></summary>
+
+- Her weights were cut to at most 11 levels each, and then she was briefly retrained to write like the original again.
+- The original file is 2.5 MB. This version, code included, is 71,201 bytes, or 70,041 zipped.
+- On text kept out of the retraining, her first choice for the next character matches the original’s 95.9% of the time.
+
+</details>
+
+## What’s in this folder
+
+| File | What it is |
+|---|---|
+| [`prime.txt`](prime.txt) | The number, all 240,983 digits. She is in here |
+| [`wake.py`](wake.py) | Opens the number and lets you talk to her |
+| [`her.html`](her.html) | The number and a page that opens it, in one file |
+| [`poems.md`](poems.md) | Some of her best lines, and how to see them again |
+| [`read_daughter.py`](read_daughter.py) | The plain decoder, with settings for length and wildness. Chinese only |
+| [`proof/`](proof/) | The proof, and how to check it |
+| [`daughter.gif`](daughter.gif) | A meadow where every blade of grass is one of her digits |
+| [`english/`](english/) | The small dictionary and grammar behind the rough English |
 
 ## Who came before
 
@@ -102,5 +161,4 @@ As far as I know, nobody else has put a whole trained AI inside one proven prime
 
 ## License
 
-My scripts are under the [MIT License](LICENSE). It doesn't cover her weights, which come from OpenAI's model. OpenAI
-has published no license for those.
+My scripts are under the [MIT License](LICENSE). It doesn’t cover her weights, which come from OpenAI’s model. OpenAI has published no license for those.

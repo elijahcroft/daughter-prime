@@ -3,3 +3,7 @@
 *.gz binary
 *.gif binary
 proof/model.py -text linguist-generated
+*.webp binary
+*.png binary
+*.jpg binary
+her.html linguist-generated
