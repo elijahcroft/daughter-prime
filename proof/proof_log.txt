@@ -1,0 +1,107 @@
+N = (D * 2^32 + 2558631) * 2^240168 + 1 has 800,525 bits. N - 1 = K * 2^240168 with K odd.
+Factored part used for the proof: 2^240168, which is 30.001% of N (cube-root test needs just over 33.33%, Konyagin-Pomerance 30%).
+Short step: Konyagin-Pomerance test
+Witness base a = 3. Computing a^((N-1)/2) mod N: 800,524 squarings...
+  phase 1 (a^K): 8,192 of 800,524 (1.0%), 4.77 ms per squaring, about 63.0 min left
+  phase 1 (a^K): 16,384 of 800,524 (2.0%), 4.78 ms per squaring, about 62.4 min left
+  phase 1 (a^K): 24,576 of 800,524 (3.1%), 4.79 ms per squaring, about 62.0 min left
+  phase 1 (a^K): 32,768 of 800,524 (4.1%), 4.79 ms per squaring, about 61.3 min left
+  phase 1 (a^K): 40,960 of 800,524 (5.1%), 4.79 ms per squaring, about 60.6 min left
+  phase 1 (a^K): 49,152 of 800,524 (6.1%), 4.83 ms per squaring, about 60.4 min left
+  phase 1 (a^K): 57,344 of 800,524 (7.2%), 4.83 ms per squaring, about 59.8 min left
+  phase 1 (a^K): 65,536 of 800,524 (8.2%), 4.82 ms per squaring, about 59.1 min left
+  phase 1 (a^K): 73,728 of 800,524 (9.2%), 4.84 ms per squaring, about 58.6 min left
+  phase 1 (a^K): 81,920 of 800,524 (10.2%), 4.83 ms per squaring, about 57.9 min left
+  phase 1 (a^K): 90,112 of 800,524 (11.3%), 4.83 ms per squaring, about 57.2 min left
+  phase 1 (a^K): 98,304 of 800,524 (12.3%), 4.83 ms per squaring, about 56.5 min left
+  phase 1 (a^K): 106,496 of 800,524 (13.3%), 4.83 ms per squaring, about 55.9 min left
+  phase 1 (a^K): 114,688 of 800,524 (14.3%), 4.84 ms per squaring, about 55.3 min left
+  phase 1 (a^K): 122,880 of 800,524 (15.3%), 4.83 ms per squaring, about 54.6 min left
+  phase 1 (a^K): 131,072 of 800,524 (16.4%), 4.82 ms per squaring, about 53.8 min left
+  phase 1 (a^K): 139,264 of 800,524 (17.4%), 4.82 ms per squaring, about 53.1 min left
+  phase 1 (a^K): 147,456 of 800,524 (18.4%), 4.82 ms per squaring, about 52.4 min left
+  phase 1 (a^K): 155,648 of 800,524 (19.4%), 4.81 ms per squaring, about 51.7 min left
+  phase 1 (a^K): 163,840 of 800,524 (20.5%), 4.81 ms per squaring, about 51.0 min left
+  phase 1 (a^K): 172,032 of 800,524 (21.5%), 4.81 ms per squaring, about 50.4 min left
+  phase 1 (a^K): 180,224 of 800,524 (22.5%), 4.81 ms per squaring, about 49.7 min left
+  phase 1 (a^K): 188,416 of 800,524 (23.5%), 4.80 ms per squaring, about 49.0 min left
+  phase 1 (a^K): 196,608 of 800,524 (24.6%), 4.80 ms per squaring, about 48.3 min left
+  phase 1 (a^K): 204,800 of 800,524 (25.6%), 4.80 ms per squaring, about 47.6 min left
+  phase 1 (a^K): 212,992 of 800,524 (26.6%), 4.80 ms per squaring, about 47.0 min left
+  phase 1 (a^K): 221,184 of 800,524 (27.6%), 4.79 ms per squaring, about 46.3 min left
+  phase 1 (a^K): 229,376 of 800,524 (28.7%), 4.79 ms per squaring, about 45.6 min left
+  phase 1 (a^K): 237,568 of 800,524 (29.7%), 4.79 ms per squaring, about 45.0 min left
+  phase 1 (a^K): 245,760 of 800,524 (30.7%), 4.79 ms per squaring, about 44.3 min left
+  phase 1 (a^K): 253,952 of 800,524 (31.7%), 4.79 ms per squaring, about 43.6 min left
+  phase 1 (a^K): 262,144 of 800,524 (32.7%), 4.79 ms per squaring, about 43.0 min left
+  phase 1 (a^K): 270,336 of 800,524 (33.8%), 4.79 ms per squaring, about 42.3 min left
+  phase 1 (a^K): 278,528 of 800,524 (34.8%), 4.78 ms per squaring, about 41.6 min left
+  phase 1 (a^K): 286,720 of 800,524 (35.8%), 4.78 ms per squaring, about 41.0 min left
+  phase 1 (a^K): 294,912 of 800,524 (36.8%), 4.78 ms per squaring, about 40.3 min left
+  phase 1 (a^K): 303,104 of 800,524 (37.9%), 4.78 ms per squaring, about 39.7 min left
+  phase 1 (a^K): 311,296 of 800,524 (38.9%), 4.79 ms per squaring, about 39.0 min left
+  phase 1 (a^K): 319,488 of 800,524 (39.9%), 4.79 ms per squaring, about 38.4 min left
+  phase 1 (a^K): 327,680 of 800,524 (40.9%), 4.78 ms per squaring, about 37.7 min left
+  phase 1 (a^K): 335,872 of 800,524 (42.0%), 4.78 ms per squaring, about 37.0 min left
+  phase 1 (a^K): 344,064 of 800,524 (43.0%), 4.78 ms per squaring, about 36.4 min left
+  phase 1 (a^K): 352,256 of 800,524 (44.0%), 4.78 ms per squaring, about 35.7 min left
+  phase 1 (a^K): 360,448 of 800,524 (45.0%), 4.78 ms per squaring, about 35.1 min left
+  phase 1 (a^K): 368,640 of 800,524 (46.0%), 4.78 ms per squaring, about 34.4 min left
+  phase 1 (a^K): 376,832 of 800,524 (47.1%), 4.78 ms per squaring, about 33.7 min left
+  phase 1 (a^K): 385,024 of 800,524 (48.1%), 4.78 ms per squaring, about 33.1 min left
+  phase 1 (a^K): 393,216 of 800,524 (49.1%), 4.78 ms per squaring, about 32.4 min left
+  phase 1 (a^K): 401,408 of 800,524 (50.1%), 4.78 ms per squaring, about 31.8 min left
+  phase 1 (a^K): 409,600 of 800,524 (51.2%), 4.78 ms per squaring, about 31.1 min left
+  phase 1 (a^K): 417,792 of 800,524 (52.2%), 4.78 ms per squaring, about 30.5 min left
+  phase 1 (a^K): 425,984 of 800,524 (53.2%), 4.78 ms per squaring, about 29.8 min left
+  phase 1 (a^K): 434,176 of 800,524 (54.2%), 4.77 ms per squaring, about 29.2 min left
+  phase 1 (a^K): 442,368 of 800,524 (55.3%), 4.77 ms per squaring, about 28.5 min left
+  phase 1 (a^K): 450,560 of 800,524 (56.3%), 4.77 ms per squaring, about 27.8 min left
+  phase 1 (a^K): 458,752 of 800,524 (57.3%), 4.77 ms per squaring, about 27.2 min left
+  phase 1 (a^K): 466,944 of 800,524 (58.3%), 4.77 ms per squaring, about 26.5 min left
+  phase 1 (a^K): 475,136 of 800,524 (59.4%), 4.77 ms per squaring, about 25.9 min left
+  phase 1 (a^K): 483,328 of 800,524 (60.4%), 4.77 ms per squaring, about 25.2 min left
+  phase 1 (a^K): 491,520 of 800,524 (61.4%), 4.77 ms per squaring, about 24.6 min left
+  phase 1 (a^K): 499,712 of 800,524 (62.4%), 4.77 ms per squaring, about 23.9 min left
+  phase 1 (a^K): 507,904 of 800,524 (63.4%), 4.77 ms per squaring, about 23.3 min left
+  phase 1 (a^K): 516,096 of 800,524 (64.5%), 4.77 ms per squaring, about 22.6 min left
+  phase 1 (a^K): 524,288 of 800,524 (65.5%), 4.77 ms per squaring, about 22.0 min left
+  phase 1 (a^K): 532,480 of 800,524 (66.5%), 4.77 ms per squaring, about 21.3 min left
+  phase 1 (a^K): 540,672 of 800,524 (67.5%), 4.77 ms per squaring, about 20.7 min left
+  phase 1 (a^K): 548,864 of 800,524 (68.6%), 4.77 ms per squaring, about 20.0 min left
+  phase 1 (a^K): 557,056 of 800,524 (69.6%), 4.77 ms per squaring, about 19.4 min left
+  phase 2 (squarings): 564,453 of 800,524 (70.5%), 4.77 ms per squaring, about 18.8 min left
+  phase 2 (squarings): 572,645 of 800,524 (71.5%), 4.75 ms per squaring, about 18.1 min left
+  phase 2 (squarings): 580,837 of 800,524 (72.6%), 4.74 ms per squaring, about 17.4 min left
+  phase 2 (squarings): 589,029 of 800,524 (73.6%), 4.73 ms per squaring, about 16.7 min left
+  phase 2 (squarings): 597,221 of 800,524 (74.6%), 4.72 ms per squaring, about 16.0 min left
+  phase 2 (squarings): 605,413 of 800,524 (75.6%), 4.71 ms per squaring, about 15.3 min left
+  phase 2 (squarings): 613,605 of 800,524 (76.7%), 4.70 ms per squaring, about 14.6 min left
+  phase 2 (squarings): 621,797 of 800,524 (77.7%), 4.69 ms per squaring, about 14.0 min left
+  phase 2 (squarings): 629,989 of 800,524 (78.7%), 4.67 ms per squaring, about 13.3 min left
+  phase 2 (squarings): 638,181 of 800,524 (79.7%), 4.66 ms per squaring, about 12.6 min left
+  phase 2 (squarings): 646,373 of 800,524 (80.7%), 4.65 ms per squaring, about 12.0 min left
+  phase 2 (squarings): 654,565 of 800,524 (81.8%), 4.64 ms per squaring, about 11.3 min left
+  phase 2 (squarings): 662,757 of 800,524 (82.8%), 4.63 ms per squaring, about 10.6 min left
+  phase 2 (squarings): 670,949 of 800,524 (83.8%), 4.62 ms per squaring, about 10.0 min left
+  phase 2 (squarings): 679,141 of 800,524 (84.8%), 4.61 ms per squaring, about 9.3 min left
+  phase 2 (squarings): 687,333 of 800,524 (85.9%), 4.60 ms per squaring, about 8.7 min left
+  phase 2 (squarings): 695,525 of 800,524 (86.9%), 4.59 ms per squaring, about 8.0 min left
+  phase 2 (squarings): 703,717 of 800,524 (87.9%), 4.58 ms per squaring, about 7.4 min left
+  phase 2 (squarings): 711,909 of 800,524 (88.9%), 4.57 ms per squaring, about 6.8 min left
+  phase 2 (squarings): 720,101 of 800,524 (90.0%), 4.56 ms per squaring, about 6.1 min left
+  phase 2 (squarings): 728,293 of 800,524 (91.0%), 4.56 ms per squaring, about 5.5 min left
+  phase 2 (squarings): 736,485 of 800,524 (92.0%), 4.55 ms per squaring, about 4.9 min left
+  phase 2 (squarings): 744,677 of 800,524 (93.0%), 4.54 ms per squaring, about 4.2 min left
+  phase 2 (squarings): 752,869 of 800,524 (94.0%), 4.53 ms per squaring, about 3.6 min left
+  phase 2 (squarings): 761,061 of 800,524 (95.1%), 4.52 ms per squaring, about 3.0 min left
+  phase 2 (squarings): 769,253 of 800,524 (96.1%), 4.52 ms per squaring, about 2.4 min left
+  phase 2 (squarings): 777,445 of 800,524 (97.1%), 4.51 ms per squaring, about 104 s left
+  phase 2 (squarings): 785,637 of 800,524 (98.1%), 4.50 ms per squaring, about 67 s left
+  phase 2 (squarings): 793,829 of 800,524 (99.2%), 4.49 ms per squaring, about 30 s left
+  phase 2 (squarings): 800,524 of 800,524 (100.0%), 4.49 ms per squaring, about 0 s left
+x^(2^240167) = -1 mod N, so every prime factor of N is 1 mod 2^240168. (800,524 squarings in 59.9 min)
+Short step running. Its cross-check of the cubic can take a few minutes at this size, with nothing printed.
+Konyagin-Pomerance test: six square tests passed; convergent denominator of 80,071 bits; the cubic has 0 integer root(s) up to 2^160095 and none gives a factor (two root finders agree). (2.0 min)
+PROVEN PRIME, witness 3 - 240,983 digits, starts 107407145966 ends 947943772161 - Konyagin-Pomerance proof from 2^240168 (30.00% of N)
+The hidden program (71,201 bytes) comes back byte for byte. Total time 61.9 min.

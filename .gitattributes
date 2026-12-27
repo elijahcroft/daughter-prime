@@ -1,0 +1,5 @@
+# The proof compares the program byte for byte, so git must not touch its line endings.
+* text=auto eol=lf
+*.gz binary
+*.gif binary
+proof/model.py -text linguist-generated
