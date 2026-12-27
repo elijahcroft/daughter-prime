@@ -88,7 +88,7 @@ python3 -X int_max_str_digits=0 -c "open('prime.gz','wb').write(int(open('prime.
 gunzip -c prime.gz > program.py
 ```
 
-`program.py` is all of her: 71 KB of Python with no other packages to install. `gunzip` warns that it ignored trailing garbage. That is the padding described below. On Windows, `python read_daughter.py --source` saves the same program.
+`program.py` is all of her: 71 KB of Python with no other packages to install. Once you’ve read it, `python3 program.py` runs it. `gunzip` warns that it ignored trailing garbage. That is the padding described below. On Windows, `python read_daughter.py --source` saves the same program.
 
 ## Is it really prime?
 
