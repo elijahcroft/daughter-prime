@@ -639,6 +639,8 @@ class Reader:
         if n and (n.end == N or n.end == N - 1 and t[n.end].w == "了"):
             if a.w == "說" and n.person:
                 v = ["speak of", "spoke of"]
+            elif a.w == "來" and n.person:
+                v = ["come to", "came to"]
             elif a.w == "給":
                 v = ["give it to", "gave it to"] if n.person else ["give", "gave"]
             itself = s.who and n.person and s.who.obj == n.obj
@@ -655,7 +657,8 @@ class Reader:
         if n and n.person and among(a, WATCHES):
             own = and_then(n.end, "bare")
             if own and not re.match(r"I(’|\b.*\b(too|now)$)", own) and t[-1].w[-1] != "了":
-                return self.done(["watch", "watched"] if a.w == "看" else v, f"{n.obj} {own[2:]}", to=N)
+                does = own[2:] if a.w == "讓" else re.sub(r"^come\b", "coming", own[2:])
+                return self.done(["watch", "watched"] if a.w == "看" else v, f"{n.obj} {does}", to=N)
         if among(a, TELLS) or among(a, WATCHES):
             that = sentence(t, j, False, "that")
             if that:
