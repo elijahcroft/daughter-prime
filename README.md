@@ -1,10 +1,3 @@
-<p align="center">
-  <a href="https://elijahcroft.com/prime/wake/"><picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="pictures/preview.jpg">
-    <img src="pictures/unzip.webp" width="100%" alt="A red sheet of digits with a zipper down the middle. It opens on a white moon over a field of flowers, and a poem appears: 月兒。我聽見你的歌。 Moon. I can hear your song.">
-  </picture></a>
-</p>
-
 <h1 align="center">A prime number that writes poetry</h1>
 
 <p align="center">There is a tiny AI zipped inside this number.<br>Open it, give her a word, and she writes you a poem.</p>
@@ -13,11 +6,11 @@
 
 <p align="center"><a href="https://elijahcroft.com/prime/wake/#keep">Keep her in one file</a> · <a href="https://elijahcroft.com/prime/number/">See every digit</a></p>
 
+<p align="center"><a href="https://elijahcroft.com/prime/wake/"><img src="https://elijahcroft.com/prime/wake/preview.jpg" alt="A red sheet of digits, half unzipped, with a white moon and a meadow behind it"></a></p>
+
 ## How can a number hold a poet?
 
 A computer stores every file, a photo or a song, as one very long number. So I took a tiny AI and searched until its number was prime.
-
-<p><img src="pictures/steps.webp" width="100%" alt="Three pictures. Rows of digits on red tiles. The same digits with a zipper half open. Behind them, a moon over a meadow and the word 月兒, moon."></p>
 
 1. **It’s a prime number,** 240,983 digits long.
 2. **It’s also a zipped file.** Written as bytes, that’s how it begins.
