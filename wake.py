@@ -3,7 +3,7 @@
     python3 wake.py          wakes her, then waits for your words (on Windows, write python instead of python3)
     python3 wake.py moon     one poem about the moon
 
-It turns the number in prime.txt back into a program, runs it, and puts rough English under what she writes. English or
+It turns the number in 00-THE-WHOLE-PRIME.txt back into a program, runs it, and puts rough English under what she writes. English or
 Chinese words both work. Needs Python 3.8 or newer and nothing else, and it never goes online.
 
 To read the program inside the number before you run it: python3 read_daughter.py --source
@@ -22,7 +22,7 @@ if sys.version_info < (3, 8):
 
 from english import broken, english, her_word, near_word
 
-PRIME = pathlib.Path(__file__).parent / "prime.txt"
+PRIME = pathlib.Path(__file__).parent / "00-THE-WHOLE-PRIME.txt"
 HEAT = 0.7  # lower is more careful, higher is wilder
 MARKS = "。，！？"
 
@@ -125,7 +125,7 @@ def main():
     if os.name == "nt":
         os.system("")  # lets older Windows consoles show color
     if not PRIME.exists():
-        sys.exit("prime.txt has to be in the same folder: https://github.com/elijahcroft/daughter-prime")
+        sys.exit("00-THE-WHOLE-PRIME.txt has to be in the same folder: https://github.com/elijahcroft/daughter-prime")
     digits = PRIME.read_text().strip()
 
     def step(what, looks, size):

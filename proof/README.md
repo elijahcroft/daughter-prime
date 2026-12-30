@@ -28,5 +28,5 @@ node verify_witness.js . witness.hex --state verify.state      # about 37 minute
 | [`REPORT.md`](REPORT.md) | Why the method works, with a full proof, and how the code was tested |
 
 I used Python 3.11.9 with gmpy2 2.3.2, and Node 24.11.0. Later that evening the squarings from `witness.hex` and the
-last step passed again on a second machine, a Linux cloud server, with the same Python method. The SHA-256 of `prime.txt` is
+last step passed again on a second machine, a Linux cloud server, with the same Python method. The SHA-256 of `00-THE-WHOLE-PRIME.txt` is
 `35979d41eba62ac8dc18575d9aba59944169ff5494d25a1ab2d829954fb34bab`, with one line feed at the end of the file.
